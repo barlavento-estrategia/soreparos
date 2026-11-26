@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1F2E3D">
+<title>Orçamento Grupo SR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%233A5270'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23F4F2ED' text-anchor='middle'%3ESR%3C/text%3E%3C/svg%3E">
+<style>
+  /* A página inteira é o aplicativo: sem margem, sem rolagem por fora. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #F4F2ED; }
+
+  .tela {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
+    font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: #5A6B7C; font-size: 14px;
+  }
+  .tela strong { font-family: Georgia, serif; font-size: 22px; color: #3A5270; }
+  .tela a { color: #3A5270; font-weight: 600; }
+  .oculto { display: none !important; }
+
+  iframe {
+    position: fixed; inset: 0;
+    width: 100vw; height: 100vh; height: 100dvh;   /* dvh respeita a barra do celular */
+    border: 0; display: block; background: transparent;
+  }
+</style>
+</head>
+<body>
+
+<div class="tela" id="carregando" aria-live="polite">
+  <strong>Grupo SR</strong>
+  <span>Carregando o orçamento…</span>
+  <span id="demora" class="oculto">Está demorando? <a id="linkDireto" href="#" target="_blank" rel="noopener">Abrir em janela própria</a></span>
+</div>
+
+<div class="tela oculto" id="semEndereco">
+  <strong>Grupo SR</strong>
+  <span>O endereço do aplicativo ainda não foi configurado.<br>
+  Edite a linha <code>APP</code> do arquivo <code>index.html</code> no GitHub.</span>
+</div>
+
+<iframe id="app" title="Orçamento Grupo SR"
+        allow="clipboard-read; clipboard-write; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+<noscript>
+  <div class="tela"><strong>Grupo SR</strong><span>O orçamento precisa de JavaScript habilitado no navegador.</span></div>
+</noscript>
+
+<script>
+/* ==================================================================
+   ÚNICA LINHA A EDITAR: a URL da implantação do Apps Script — a que
+   termina em /exec, em Implantar › Gerenciar implantações.
+   Ao publicar código novo, use sempre "Nova versão" da mesma
+   implantação: a URL não muda e este arquivo não precisa ser mexido.
+   ================================================================== */
+var APP = 'https://script.google.com/macros/s/COLE_AQUI_O_ID_DA_IMPLANTACAO/exec';
+
+(function () {
+  var quadro = document.getElementById('app');
+  var carregando = document.getElementById('carregando');
+
+  if (APP.indexOf('COLE_AQUI') >= 0) {
+    carregando.classList.add('oculto');
+    quadro.classList.add('oculto');
+    document.getElementById('semEndereco').classList.remove('oculto');
+    return;
+  }
+
+  /* Repassa ao app o que vier no endereço (ex.: ?direto=1), sem alterar nada. */
+  quadro.src = APP + (location.search || '');
+  document.getElementById('linkDireto').href = APP + (APP.indexOf('?') >= 0 ? '&' : '?') + 'direto=1';
+
+  quadro.addEventListener('load', function () { carregando.classList.add('oculto'); });
+  /* Rede lenta ou bloqueio do navegador: oferece a janela própria. */
+  setTimeout(function () {
+    if (!carregando.classList.contains('oculto')) document.getElementById('demora').classList.remove('oculto');
+  }, 12000);
+})();
+</script>
+</body>
+</html>
